@@ -90,6 +90,7 @@ public class WorldMesher {
     @Getter @Setter
     private boolean spritesheets;
 
+    @Getter
     private final BlockTessellator tessellator;
     private final TaskManager<SectionPos, BlockAndTintGetter, Obj> taskManager;
 

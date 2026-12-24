@@ -58,6 +58,10 @@ public class TextureExtractor {
         if (texture instanceof DynamicTexture dynamicTexture && dynamicTexture.getPixels() != null) {
             return CompletableFuture.completedFuture(ManagedNativeImage.copyOf(dynamicTexture.getPixels()));
         }
+        String path = texID.getPath();
+        if (texture != null && (path.startsWith("skins/") || path.startsWith("capes/") || path.startsWith("elytras/"))) {
+            return CompletableFuture.completedFuture(downloadGlTexture(texture));
+        }
         return loadTextureFromResourcesAsync(texID).thenApply(ManagedNativeImage::of);
     }
 

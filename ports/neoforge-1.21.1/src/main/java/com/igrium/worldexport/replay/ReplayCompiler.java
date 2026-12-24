@@ -90,6 +90,16 @@ public class ReplayCompiler {
             String name = getUniqueName(sanitized, replay.getEntities().keySet());
             replay.getEntities().put(name, bEntEntry.getValue());
         }
+        var sableCap = replayCapture.getSableCapture();
+        if (sableCap != null && !sableCap.getSubLevels().isEmpty()) {
+            for (var slEntry : sableCap.getSubLevels().entrySet()) {
+                var slEntity = slEntry.getValue();
+                if (slEntity.getModelParts().isEmpty()) continue;
+                String rawName = slEntity.getDisplayName() != null ? slEntity.getDisplayName() : "SableSubLevel";
+                String name = getUniqueName(sanitizeFilename(rawName), replay.getEntities().keySet());
+                replay.getEntities().put(name, slEntity);
+            }
+        }
         return replay;
     }
 

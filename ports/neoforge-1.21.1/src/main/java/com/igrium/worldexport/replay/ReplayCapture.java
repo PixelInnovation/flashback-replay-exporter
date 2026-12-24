@@ -125,6 +125,10 @@ public class ReplayCapture {
     private final @Nullable ParticleCapture particleCapture;
 
     @Getter
+    private final com.igrium.worldexport.compat.sable.SableSubLevelCapture sableCapture =
+            new com.igrium.worldexport.compat.sable.SableSubLevelCapture();
+
+    @Getter
     private final MaterialHolder materialHolder = new MaterialHolder();
 
     @Getter
@@ -234,6 +238,10 @@ public class ReplayCapture {
             }
             if (particleCapture != null) {
                 particleCapture.captureFrame(replayTick);
+            }
+            if (worldCapture != null && settings.isExportWorld() && world instanceof ClientLevel clientLevel) {
+                sableCapture.captureFrame(clientLevel, worldCapture.getMesher().getTessellator(),
+                        settings.getOffset(), replayTick);
             }
             replayTick++;
         }
