@@ -173,7 +173,7 @@ public class ModelParts {
     }
 
     // Shortcut methods to reduce typing
-    private static Map<String, ModelPart> getChildren(ModelPart part) {
+    public static Map<String, ModelPart> getChildren(ModelPart part) {
         return ((AccessorModelPart)(Object) part).getChildren();
     }
 

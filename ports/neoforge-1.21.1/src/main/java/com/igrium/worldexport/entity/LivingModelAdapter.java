@@ -141,7 +141,10 @@ public class LivingModelAdapter<T extends LivingEntity, M extends EntityModel<T>
             }
             capture.addFrame("root", tick, curveFormat, rPos, rRot, rScale);
 
-            ModelParts.captureModelPose(rootPart, "root", curveFormat, capture, tick, true);
+            for (var childEntry : ModelParts.getChildren(rootPart).entrySet()) {
+                ModelParts.captureModelPose(childEntry.getValue(), "root/" + childEntry.getKey(),
+                        curveFormat, capture, tick, true);
+            }
             captureBaseModel(entity, rootPart, capture, materials);
         } finally {
             matrixStack.popPose();
