@@ -69,6 +69,7 @@ public final class SableSubLevelCapture {
     @Getter
     private final Map<UUID, CapturedEntity> subLevels = new LinkedHashMap<>();
     private final Set<UUID> meshedIds = new HashSet<>();
+    private final Map<UUID, Vector3dc> initialRotPoints = new HashMap<>();
 
     private static void ensureInit() {
         if (initAttempted) {
@@ -213,18 +214,38 @@ public final class SableSubLevelCapture {
                             mesh.setMtlFileNames(List.of("world.mtl"));
                             entity.getModelParts().put(PART_NAME, mesh);
                             meshedIds.add(id);
+                            if (rotPoint != null) {
+                                initialRotPoints.put(id, new org.joml.Vector3d(rotPoint.x(), rotPoint.y(), rotPoint.z()));
+                            }
                             LOGGER.info("Meshed Sable sub-level '{}' ({} faces)", entity.getDisplayName(), mesh.getNumFaces());
                         }
                     }
                 }
 
                 // Record world-space transform (relative to export origin) into ROOT_NAME curve
-                Vector3f blPos = new Vector3f(
-                        (float) (pos.x() + exportOffset.getX()),
-                        (float) (pos.y() + exportOffset.getY()),
-                        (float) (pos.z() + exportOffset.getZ())
-                );
                 Quaternionf rot = new Quaternionf((float) orient.x(), (float) orient.y(), (float) orient.z(), (float) orient.w());
+                double px = pos.x();
+                double py = pos.y();
+                double pz = pos.z();
+                Vector3dc initPivot = initialRotPoints.get(id);
+                if (initPivot != null && rotPoint != null) {
+                    Vector3f pivotDelta = new Vector3f(
+                            (float) (initPivot.x() - rotPoint.x()),
+                            (float) (initPivot.y() - rotPoint.y()),
+                            (float) (initPivot.z() - rotPoint.z())
+                    );
+                    if (pivotDelta.lengthSquared() > 1e-8f) {
+                        rot.transform(pivotDelta);
+                        px += pivotDelta.x;
+                        py += pivotDelta.y;
+                        pz += pivotDelta.z;
+                    }
+                }
+                Vector3f blPos = new Vector3f(
+                        (float) (px + exportOffset.getX()),
+                        (float) (py + exportOffset.getY()),
+                        (float) (pz + exportOffset.getZ())
+                );
                 Vector3f scl = scale != null
                         ? new Vector3f((float) scale.x(), (float) scale.y(), (float) scale.z())
                         : new Vector3f(1f, 1f, 1f);

@@ -138,9 +138,13 @@ public final class CreateContraptionCapture {
                 );
                 Quaternionf rot = new Quaternionf().setFromNormalized(rotMat).normalize();
 
-                // Anchor position (exact pivot Create rotates around), transformed out of Sable plot space if needed
+                // Anchor block center (exact pivot Create rotates around), transformed out of Sable plot space if needed
                 Vec3 anchor = (Vec3) getAnchorVecMethod.invoke(entity);
-                Vector3f pos = new Vector3f((float) anchor.x, (float) anchor.y, (float) anchor.z);
+                Vector3f pos = new Vector3f(
+                        (float) (anchor.x + 0.5),
+                        (float) (anchor.y + 0.5),
+                        (float) (anchor.z + 0.5)
+                );
                 SableSubLevelCapture.transformFromPlotIfInside(level, pos, rot);
                 pos.add(exportOffset.getX(), exportOffset.getY(), exportOffset.getZ());
 
@@ -169,7 +173,11 @@ public final class CreateContraptionCapture {
         for (SectionPos sp : sections) {
             Obj secObj = tessellator.compileSection(sp, view);
             if (secObj == null || secObj.getNumFaces() == 0) continue;
-            MeshUtils.merge(secObj, merged, new Vector3f(sp.minBlockX(), sp.minBlockY(), sp.minBlockZ()));
+            MeshUtils.merge(secObj, merged, new Vector3f(
+                    sp.minBlockX() - 0.5f,
+                    sp.minBlockY() - 0.5f,
+                    sp.minBlockZ() - 0.5f
+            ));
         }
         return merged;
     }
