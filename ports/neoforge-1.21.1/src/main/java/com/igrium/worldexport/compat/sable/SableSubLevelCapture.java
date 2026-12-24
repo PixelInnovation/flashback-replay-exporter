@@ -63,6 +63,8 @@ public final class SableSubLevelCapture {
     private static Method poseOrientMethod;
     private static Method poseRotPointMethod;
     private static Method poseScaleMethod;
+    private static Method plotContainsVecMethod;
+    private static Method poseTransformPosMethod;
 
     @Getter
     private final Map<UUID, CapturedEntity> subLevels = new LinkedHashMap<>();
@@ -96,6 +98,8 @@ public final class SableSubLevelCapture {
             poseOrientMethod = poseClass.getMethod("orientation");
             poseRotPointMethod = poseClass.getMethod("rotationPoint");
             poseScaleMethod = poseClass.getMethod("scale");
+            poseTransformPosMethod = poseClass.getMethod("transformPosition", net.minecraft.world.phys.Vec3.class);
+            plotContainsVecMethod = plotClass.getMethod("contains", net.minecraft.world.phys.Vec3.class);
 
             available = true;
             LOGGER.info("Enabled Sable / Create: Aeronautics sub-level export bridge.");
@@ -110,6 +114,47 @@ public final class SableSubLevelCapture {
     public static boolean isAvailable() {
         ensureInit();
         return available;
+    }
+
+    /**
+     * If {@code plotSpacePos} lies inside a Sable sub-level plot (~20M blocks from origin),
+     * transforms both the position and local orientation into global world space.
+     *
+     * @return {@code true} if the position was inside a sub-level plot and transformed in place.
+     */
+    public static boolean transformFromPlotIfInside(ClientLevel level, org.joml.Vector3f posInOut, Quaternionf rotInOut) {
+        if (!isAvailable() || level == null) {
+            return false;
+        }
+        try {
+            Object container = getContainerMethod.invoke(null, level);
+            if (container == null) return false;
+            @SuppressWarnings("unchecked")
+            List<?> list = (List<?>) getAllSubLevelsMethod.invoke(container);
+            if (list == null || list.isEmpty()) return false;
+
+            net.minecraft.world.phys.Vec3 probe = new net.minecraft.world.phys.Vec3(posInOut.x, posInOut.y, posInOut.z);
+            for (Object sl : list) {
+                if (sl == null || Boolean.TRUE.equals(isRemovedMethod.invoke(sl))) continue;
+                Object plot = getPlotMethod.invoke(sl);
+                if (plot == null) continue;
+                if (!Boolean.TRUE.equals(plotContainsVecMethod.invoke(plot, probe))) continue;
+                Object pose = logicalPoseMethod.invoke(sl);
+                if (pose == null) continue;
+
+                net.minecraft.world.phys.Vec3 worldPos = (net.minecraft.world.phys.Vec3) poseTransformPosMethod.invoke(pose, probe);
+                Quaterniondc slOrient = (Quaterniondc) poseOrientMethod.invoke(pose);
+                posInOut.set((float) worldPos.x, (float) worldPos.y, (float) worldPos.z);
+                if (slOrient != null) {
+                    Quaternionf qParent = new Quaternionf(
+                            (float) slOrient.x(), (float) slOrient.y(), (float) slOrient.z(), (float) slOrient.w());
+                    qParent.mul(rotInOut, rotInOut);
+                }
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
     }
 
     /**

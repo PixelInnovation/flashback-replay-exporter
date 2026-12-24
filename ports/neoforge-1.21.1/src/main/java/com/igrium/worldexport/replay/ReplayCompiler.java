@@ -71,7 +71,17 @@ public class ReplayCompiler {
         var entCap = replayCapture.getEntityCapture();
         if (entCap == null) return replay;
         setPhase(ExportPhase.ENTITIES);
+        var createCap = replayCapture.getCreateCapture();
+        java.util.Set<java.util.UUID> meshedContraptionIds = new java.util.HashSet<>();
+        if (createCap != null) {
+            for (var cEntry : createCap.getContraptions().entrySet()) {
+                if (!cEntry.getValue().getModelParts().isEmpty()) {
+                    meshedContraptionIds.add(cEntry.getKey());
+                }
+            }
+        }
         for (var entEntry : entCap.getEntities().entrySet()) {
+            if (meshedContraptionIds.contains(entEntry.getKey().getUUID())) continue;
             String rawName = entEntry.getValue().getDisplayName();
             if (rawName == null || rawName.isBlank()) {
                 rawName = entEntry.getKey().getName().getString();
@@ -98,6 +108,15 @@ public class ReplayCompiler {
                 String rawName = slEntity.getDisplayName() != null ? slEntity.getDisplayName() : "SableSubLevel";
                 String name = getUniqueName(sanitizeFilename(rawName), replay.getEntities().keySet());
                 replay.getEntities().put(name, slEntity);
+            }
+        }
+        if (createCap != null && !createCap.getContraptions().isEmpty()) {
+            for (var cEntry : createCap.getContraptions().entrySet()) {
+                var cEntity = cEntry.getValue();
+                if (cEntity.getModelParts().isEmpty()) continue;
+                String rawName = cEntity.getDisplayName() != null ? cEntity.getDisplayName() : "CreateContraption";
+                String name = getUniqueName(sanitizeFilename(rawName), replay.getEntities().keySet());
+                replay.getEntities().put(name, cEntity);
             }
         }
         return replay;
