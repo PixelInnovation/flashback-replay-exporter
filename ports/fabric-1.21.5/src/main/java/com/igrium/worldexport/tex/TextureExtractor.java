@@ -90,6 +90,9 @@ public class TextureExtractor {
     }
 
     public static AbstractTexture getAtlasTexture(ResourceLocation atlasID) {
+        if (net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_PARTICLES.equals(atlasID)) {
+            return Minecraft.getInstance().getTextureManager().getTexture(atlasID);
+        }
         return Minecraft.getInstance().getModelManager().getAtlas(atlasID);
     }
 

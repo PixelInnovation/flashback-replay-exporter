@@ -77,6 +77,12 @@ public class TextureExtractor {
     }
 
     public static TextureAtlas getAtlasTexture(ResourceLocation atlasID) {
+        if (TextureAtlas.LOCATION_PARTICLES.equals(atlasID)) {
+            AbstractTexture tex = Minecraft.getInstance().getTextureManager().getTexture(atlasID);
+            if (tex instanceof TextureAtlas atlas) {
+                return atlas;
+            }
+        }
         return Minecraft.getInstance().getModelManager().getAtlas(atlasID);
     }
 
