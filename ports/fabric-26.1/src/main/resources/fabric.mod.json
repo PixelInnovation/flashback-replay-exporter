@@ -1,0 +1,37 @@
+{
+    "schemaVersion": 1,
+    "id": "worldexport",
+    "version": "${version}",
+    "name": "Igrium's Replay Exporter",
+    "description": "Export Minecraft gameplay as animations",
+    "authors": [
+        "Igrium"
+    ],
+    "contact": {
+        "homepage": "https://github.com/Sam54123/mc-world-export",
+        "sources": "https://github.com/Sam54123/mc-world-export"
+    },
+    "license": "GPL-3.0-or-later",
+    "icon": "assets/worldexport/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            "com.igrium.worldexport.IgriumsReplayExporter"
+        ]
+    },
+    "accessWidener": "worldexport.accesswidener",
+    "mixins": [
+        "worldexport.mixins.json",
+        "worldexport.flashback.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.18.0",
+        "minecraft": ">=26.1 <=26.1.2",
+        "java": ">=25",
+        "fabric-api": "*"
+    },
+    "suggests": {
+        "flashback": ">=0.43.0",
+        "replaymod": "*"
+    }
+}

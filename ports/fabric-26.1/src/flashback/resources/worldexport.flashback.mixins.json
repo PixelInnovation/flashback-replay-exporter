@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.igrium.worldexport.compat.flashback.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.igrium.worldexport.mixin_helper.FlashbackMixinPlugin",
+  "client": [
+    "MixinCameraRotationFlashback",
+    "MixinClientCommonPacketListenerImplFlashback",
+    "MixinMainMenuBar",
+    "MixinMinecraftFlashback",
+    "MixinReplayServerFlashback",
+    "MixinReplayUI"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,50 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-or-later"
+
+[[mods]]
+modId="worldexport"
+version="1.7.0+mc1.21.1-neoforge"
+displayName="Igrium's Replay Exporter (Flashback Edition)"
+authors="Igrium, Flashback Exporter Contributors"
+description='''
+Export Minecraft Flashback replays, camera tracks, entities, particles, and Create contraptions to Blender (.replay v2.4).
+Compatible with flashback-neoforge-fixed and create-flashback via Sinytra Connector.
+'''
+
+[[mixins]]
+config="worldexport.mixins.json"
+
+[[mixins]]
+config="worldexport.flashback.mixins.json"
+
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
+[[dependencies.worldexport]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.worldexport]]
+modId="minecraft"
+type="required"
+versionRange="[1.21,1.21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.worldexport]]
+modId="flashback"
+type="optional"
+versionRange="[0.39.0,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.worldexport]]
+modId="create"
+type="optional"
+versionRange="[0.5,)"
+ordering="AFTER"
+side="CLIENT"

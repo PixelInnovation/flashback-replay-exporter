@@ -1,0 +1,58 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+    id 'io.freefair.lombok' version '8.14'
+}
+
+version = '1.7.0+mc1.21.1-neoforge'
+group = 'com.igrium.worldexport'
+
+base {
+    archivesName = 'worldexport'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+neoForge {
+    version = '21.1.268'
+    accessTransformers {
+        from('src/main/resources/META-INF/accesstransformer.cfg')
+    }
+    mods {
+        worldexport {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    jarJar(implementation('de.javagl:obj:0.4.0'))
+    compileOnly files('libs/flashback-37f46004-nPzvTtsX.jar')
+    compileOnly 'net.fabricmc:fabric-loader:0.16.10'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_worldexport" }
+    }
+    manifest {
+        attributes([
+            'Specification-Title'   : 'worldexport',
+            'Specification-Vendor'  : 'Igrium & Flashback Exporter Contributors',
+            'Specification-Version' : '1',
+            'Implementation-Title'  : 'Flashback & Replay Exporter',
+            'Implementation-Version': project.version,
+            'MixinConfigs'          : 'worldexport.mixins.json,worldexport.flashback.mixins.json'
+        ])
+    }
+}

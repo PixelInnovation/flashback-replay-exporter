@@ -1,0 +1,34 @@
+schema_version = "1.0.0"
+
+id = "worldexport_blender"
+version = "1.7.0"
+name = "Flashback & Minecraft Replay Importer"
+tagline = "Import Flashback & Minecraft replays, cameras, and worlds"
+maintainer = "Igrium & Flashback Exporter Contributors"
+
+type = "add-on"
+
+website = "https://github.com/Igrium/mc-world-export"
+
+# https://docs.blender.org/manual/en/dev/advanced/extensions/tags.html
+tags = ["Animation", "Import-Export", "Camera"]
+
+# 4.4 is the first version with slotted actions (`Action.slots` / channelbags)
+blender_version_min = "4.4.0"
+
+# License conforming to https://spdx.org/licenses/ (use "SPDX: prefix)
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+[permissions]
+files = "Import .replay archives and Flashback .zip / .json files"
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/*.zip",
+  "*.blend1",
+  "/pyrightconfig.json",
+]

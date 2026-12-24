@@ -1,0 +1,42 @@
+package com.igrium.worldexport.entity.model_adapters;
+
+import com.igrium.worldexport.entity.LivingModelAdapter;
+import com.mojang.authlib.GameProfile;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.state.PlayerRenderState;
+import net.minecraft.client.resources.DefaultPlayerSkin;
+import net.minecraft.client.resources.PlayerSkin;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+
+public class PlayerModelAdapter extends LivingModelAdapter<AbstractClientPlayer, PlayerRenderState, PlayerModel> {
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static PlayerModelAdapter fromRenderer(EntityRenderer<?, ?> renderer) throws ClassCastException {
+        return new PlayerModelAdapter((LivingEntityRenderer) renderer);
+    }
+
+    private final Map<GameProfile, CompletableFuture<PlayerSkin>> skinLoaders = new HashMap<>();
+
+    public PlayerModelAdapter(LivingEntityRenderer<? super AbstractClientPlayer, PlayerRenderState, PlayerModel> renderer) {
+        super(renderer);
+    }
+
+    @Override
+    protected @Nullable PlayerModel getModel(AbstractClientPlayer entity) {
+        var skinLoader = skinLoaders.computeIfAbsent(entity.getGameProfile(), this::loadSkinAsync);
+        return skinLoader.isDone() ? super.getModel(entity) : null;
+    }
+
+    private CompletableFuture<PlayerSkin> loadSkinAsync(GameProfile profile) {
+        return Minecraft.getInstance().getSkinManager().getOrLoad(profile)
+                .thenApply(opt -> opt.orElseGet(() -> DefaultPlayerSkin.get(profile)));
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "required": true,
+    "package": "com.igrium.worldexport.mixin",
+    "compatibilityLevel": "JAVA_17",
+    "mixins": [],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "client": [
+        "AccessorEntityRenderDispatcher",
+        "AccessorLivingEntityRenderer",
+        "AccessorModelPart",
+        "AccessorRenderLayer",
+        "MixinClientLevel",
+        "MixinSpriteContents"
+    ]
+}

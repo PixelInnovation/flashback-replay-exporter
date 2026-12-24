@@ -1,0 +1,28 @@
+{
+    "required": true,
+    "package": "com.igrium.worldexport.mixin",
+    "compatibilityLevel": "JAVA_17",
+    "mixins": [
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "client": [
+        "AccessorBellRenderer",
+        "AccessorChestRenderer",
+        "AccessorEnchantTableRenderer",
+        "AccessorEntityRenderDispatcher",
+        "AccessorEquipmentLayerRenderer",
+        "AccessorHumanoidArmorLayer",
+        "AccessorItemStackRenderState",
+        "AccessorLayerRenderState",
+        "AccessorLivingEntityRenderer",
+        "AccessorModelPart",
+        "AccessorRenderLayer",
+        "AccessorShulkerBoxRenderer",
+        "AccessorSkullBlockRenderer",
+        "AccessorWingsLayer",
+        "MixinClientLevel",
+        "MixinSpriteContents"
+    ]
+}

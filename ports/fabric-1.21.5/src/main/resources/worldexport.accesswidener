@@ -1,0 +1,24 @@
+accessWidener v2 named
+
+accessible class net/minecraft/client/renderer/blockentity/ShulkerBoxRenderer$ShulkerBoxModel
+accessible field net/minecraft/client/Minecraft deltaTracker Lnet/minecraft/client/DeltaTracker$Timer;
+accessible field net/minecraft/client/DeltaTracker$Timer deltaTicks F
+accessible field net/minecraft/client/DeltaTracker$Timer deltaTickResidual F
+accessible field net/minecraft/client/DeltaTracker$Timer realtimeDeltaTicks F
+accessible field net/minecraft/client/DeltaTracker$Timer pausedDeltaTickResidual F
+accessible method net/minecraft/client/renderer/GameRenderer getFov (Lnet/minecraft/client/Camera;FZ)F
+accessible method net/minecraft/util/thread/BlockableEventLoop runAllTasks ()V
+accessible field net/minecraft/client/particle/ParticleEngine particles Ljava/util/Map;
+accessible field net/minecraft/client/particle/Particle x D
+accessible field net/minecraft/client/particle/Particle y D
+accessible field net/minecraft/client/particle/Particle z D
+accessible method net/minecraft/client/particle/Particle getLightColor (F)I
+accessible field net/minecraft/client/particle/Particle rCol F
+accessible field net/minecraft/client/particle/Particle gCol F
+accessible field net/minecraft/client/particle/Particle bCol F
+accessible field net/minecraft/client/particle/Particle alpha F
+accessible field net/minecraft/client/particle/Particle roll F
+accessible method net/minecraft/client/particle/SingleQuadParticle getU0 ()F
+accessible method net/minecraft/client/particle/SingleQuadParticle getU1 ()F
+accessible method net/minecraft/client/particle/SingleQuadParticle getV0 ()F
+accessible method net/minecraft/client/particle/SingleQuadParticle getV1 ()F
