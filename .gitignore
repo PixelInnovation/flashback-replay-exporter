@@ -49,3 +49,4 @@ ports/*/.gradle/
 ports/*/build/
 *.jar
 rfpat.rtf
+.env

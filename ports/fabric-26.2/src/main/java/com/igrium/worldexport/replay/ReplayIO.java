@@ -42,6 +42,13 @@ public class ReplayIO {
     }
 
     public static ZipFileRoot openZipFile(Path zipFile, boolean create) throws IOException {
+        if (create) {
+            Path parent = zipFile.toAbsolutePath().getParent();
+            if (parent != null) {
+                Files.createDirectories(parent);
+            }
+            Files.deleteIfExists(zipFile);
+        }
         Map<String, String> env = new HashMap<>();
         if (create) {
             env.put("create", "true");

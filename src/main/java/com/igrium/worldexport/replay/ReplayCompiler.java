@@ -138,7 +138,14 @@ public class ReplayCompiler {
     }
 
     public static String sanitizeFilename(String name) {
-        return name.replaceAll("[\\\\/:*?\"<>|]", "_");
+        String s = name.replaceAll("[\\\\/:*?\"<>|\\x00-\\x1F]", "_").replaceAll("[. ]+$", "");
+        if (s.isEmpty()) {
+            return "unnamed";
+        }
+        if (s.matches("(?i)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\\..*)?")) {
+            return "_" + s;
+        }
+        return s;
     }
 
     public static String getUniqueName(String baseName, Collection<? extends String> existing) {

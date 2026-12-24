@@ -40,6 +40,7 @@ public final class FlashbackExportWindow {
     private static final ImGuiBoundsEditor boundsEditor = new ImGuiBoundsEditor();
 
     private static final ImString outputPathBuf = ImGuiHelper.createResizableImString("");
+    private static volatile @Nullable String pendingChosenPath = null;
     private static final int[] startEndTicks = new int[]{0, 200};
     private static final float[] fpsBuf = new float[]{24.0f};
     private static final int[] resolutionBuf = new int[]{1920, 1080};
@@ -128,6 +129,19 @@ public final class FlashbackExportWindow {
             return;
         }
 
+        String chosenOnDialogThread = pendingChosenPath;
+        if (chosenOnDialogThread != null) {
+            pendingChosenPath = null;
+            try {
+                String normalized = chosenOnDialogThread.endsWith(".replay") || !settings.isExportZip()
+                        ? chosenOnDialogThread
+                        : chosenOnDialogThread + ".replay";
+                settings.setOutputFile(Path.of(normalized));
+                outputPathBuf.set(normalized);
+            } catch (InvalidPathException ignored) {
+            }
+        }
+
         if (openRequested) {
             ImGui.openPopup("###FlashbackBlenderExport");
             openRequested = false;
@@ -156,20 +170,28 @@ public final class FlashbackExportWindow {
             ImGui.sameLine();
             if (ImGui.button(I18n.get("worldexport.gui.export.browse") + "###BrowseOut")) {
                 Path current = settings.getOutputFile();
-                Path parent = current.getParent() != null
-                        ? current.getParent()
-                        : FMLPaths.GAMEDIR.get().resolve("replay_exports");
+                Path fallbackDir = FMLPaths.GAMEDIR.get().resolve("replay_exports");
+                Path parent = current.getParent() != null ? current.getParent() : fallbackDir;
+                try {
+                    java.nio.file.Files.createDirectories(parent);
+                } catch (Exception ignored) {
+                    parent = fallbackDir;
+                    try {
+                        java.nio.file.Files.createDirectories(parent);
+                    } catch (Exception ignored2) {
+                    }
+                }
                 String defaultName = current.getFileName() != null ? current.getFileName().toString() : "shot.replay";
-                AsyncFileDialogs.saveFileDialog(parent.toString(), defaultName, "Minecraft Replay (*.replay)", "replay")
-                        .thenAccept(chosen -> {
-                            if (chosen != null && !chosen.isBlank()) {
-                                String normalized = chosen.endsWith(".replay") || !settings.isExportZip()
-                                        ? chosen
-                                        : chosen + ".replay";
-                                settings.setOutputFile(Path.of(normalized));
-                                outputPathBuf.set(normalized);
-                            }
-                        });
+                try {
+                    AsyncFileDialogs.saveFileDialog(parent.toAbsolutePath().toString(), defaultName, "Minecraft Replay (*.replay)", "replay")
+                            .thenAccept(chosen -> {
+                                if (chosen != null && !chosen.isBlank()) {
+                                    pendingChosenPath = chosen;
+                                }
+                            })
+                            .exceptionally(ex -> null);
+                } catch (Throwable ignored) {
+                }
             }
 
             // --- Shot timing & camera settings ---

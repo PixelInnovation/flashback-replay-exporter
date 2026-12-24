@@ -241,7 +241,7 @@ public final class FlashbackProgressWindow {
             if (result.kind() == ResultKind.COMPLETED && result.outputPath() != null) {
                 Path folder = result.outputPath().toAbsolutePath().getParent();
                 if (folder != null && ImGui.button("Open Folder###OpenExportFolder")) {
-                    Blaze3D.openPath(folder);
+                    try { Blaze3D.openPath(folder); } catch (Throwable ignored) {}
                 }
                 ImGui.sameLine();
             }

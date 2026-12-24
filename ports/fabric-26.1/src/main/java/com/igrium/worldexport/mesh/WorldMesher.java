@@ -168,7 +168,7 @@ public class WorldMesher {
                 .build();
 
         registerDefaultOverrides();
-        taskManager = new TaskManager<>(Runtime.getRuntime().availableProcessors() - 1, this::tessellateSection);
+        taskManager = new TaskManager<>(Math.max(Runtime.getRuntime().availableProcessors() - 1, 1), this::tessellateSection);
     }
 
     // === MATERIALS & TEXTURES ===
