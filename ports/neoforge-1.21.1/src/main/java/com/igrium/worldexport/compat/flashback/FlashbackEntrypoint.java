@@ -56,7 +56,7 @@ public class FlashbackEntrypoint {
         });
 
         // Register /flashbackexport command as a quick shortcut to open the Blender export dialog in a replay.
-        NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent event) -> {
+        NeoForge.EVENT_BUS.addListener(RegisterClientCommandsEvent.class, event -> {
             event.getDispatcher().register(Commands.literal("flashbackexport").executes(ctx -> {
                 if (!Flashback.isInReplay()) {
                     ctx.getSource().sendSystemMessage(Component.literal("Open a Flashback replay first to export to Blender."));

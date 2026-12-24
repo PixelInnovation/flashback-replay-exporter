@@ -48,26 +48,27 @@ public class IgriumsReplayExporter {
     public IgriumsReplayExporter(IEventBus modEventBus) {
         instance = this;
 
-        modEventBus.addListener(ExportModels::onRegisterAdditionalModels);
+        modEventBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional.class,
+                ExportModels::onRegisterAdditionalModels);
 
         ClientBlockUpdatedEvent.EVENT.register(ReplayCapture::globalClientBlockUpdated);
 
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) ->
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event ->
                 ReplayCapture.globalEndClientTick(Minecraft.getInstance()));
 
-        NeoForge.EVENT_BUS.addListener((ChunkEvent.Load event) -> {
+        NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, event -> {
             if (event.getLevel() instanceof ClientLevel clientLevel && event.getChunk() instanceof LevelChunk levelChunk) {
                 ReplayCapture.globalClientChunkLoad(clientLevel, levelChunk);
             }
         });
 
-        NeoForge.EVENT_BUS.addListener((LevelEvent.Load event) -> {
+        NeoForge.EVENT_BUS.addListener(LevelEvent.Load.class, event -> {
             if (event.getLevel() instanceof ClientLevel clientLevel) {
                 ReplayCapture.globalClientWorldChange(Minecraft.getInstance(), clientLevel);
             }
         });
 
-        NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent event) -> {
+        NeoForge.EVENT_BUS.addListener(RegisterClientCommandsEvent.class, event -> {
             WorldCaptureCommand.register(event.getDispatcher(), event.getBuildContext());
             ProfileDiffsCommand.register(event.getDispatcher(), event.getBuildContext());
         });
