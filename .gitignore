@@ -48,3 +48,4 @@ ports/*/libs/
 ports/*/.gradle/
 ports/*/build/
 *.jar
+rfpat.rtf
